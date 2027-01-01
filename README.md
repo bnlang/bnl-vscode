@@ -106,4 +106,4 @@ Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the
 
 ## License
 
-[MIT](LICENSE). Made by [Mamun](https://github.com/zobayerhossainmamun) · [bnlang.dev](https://bnlang.dev)
+[MIT](LICENSE). Made by [Mamun](https://github.com/zobayerhossainmamun) and the authors · [bnlang.dev](https://bnlang.dev)
