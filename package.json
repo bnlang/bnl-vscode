@@ -1,0 +1,276 @@
+{
+  "name": "bnl-vscode",
+  "displayName": "Bnlang",
+  "description": "Bnlang (compiled, English and Bangla keywords): highlighting, snippets, suggestions with roman typing for Bangla, hover, errors in the editor, formatting, outline, test buttons, translation between Bangla and English, and debugging.",
+  "author": "Bnlang | Mamun",
+  "license": "MIT",
+  "version": "4.0.0",
+  "publisher": "bnlang",
+  "keywords": [
+    "bnl",
+    "bnlang",
+    "bangla",
+    "bangla programming language",
+    "বাংলা"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "activationEvents": [
+    "onLanguage:bnl",
+    "onDebugResolve:bnl",
+    "onDebugDynamicConfigurations:bnl",
+    "onCommand:bnl.runFile",
+    "onCommand:bnl.debugFile",
+    "workspaceContains:**/bnl.toml",
+    "onCommand:bnl.translateToBangla",
+    "onCommand:bnl.translateToEnglish",
+    "onCommand:bnl.runTests"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bnlang/bnl-vscode.git"
+  },
+  "icon": "images/favicon-128X128.png",
+  "main": "./out/extension.js",
+  "contributes": {
+    "configurationDefaults": {
+      "[bnl]": {
+        "editor.quickSuggestions": {
+          "other": "on",
+          "comments": "off",
+          "strings": "off"
+        },
+        "editor.wordBasedSuggestions": "off"
+      }
+    },
+    "languages": [
+      {
+        "id": "bnl",
+        "aliases": [
+          "Bnlang",
+          "bnl"
+        ],
+        "extensions": [
+          ".bnl"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "images/favicon-16X16.png",
+          "dark": "images/favicon-16X16.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "bnl",
+        "scopeName": "source.bnl",
+        "path": "./syntaxes/bnl-language.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "bnl",
+        "path": "./snippets/bnl.code-snippets.json"
+      }
+    ],
+    "configuration": {
+      "title": "Bnlang",
+      "properties": {
+        "bnl.path": {
+          "type": "string",
+          "default": "bnl",
+          "description": "The bnl compiler (to run, check, test, translate and debug): `bnl` on the PATH, or its full path."
+        },
+        "bnl.errors": {
+          "type": "string",
+          "enum": [
+            "typing",
+            "save",
+            "off"
+          ],
+          "default": "typing",
+          "enumDescriptions": [
+            "while typing (half a second after you stop), and when a file is opened or saved",
+            "when a file is opened or saved",
+            "never"
+          ],
+          "description": "When to check the program with `bnl check` and show its errors in the editor."
+        },
+        "bnl.formatOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Format .bnl files with `bnl fmt` when they are saved (Format Document, Shift+Alt+F, works either way)."
+        }
+      }
+    },
+    "breakpoints": [
+      {
+        "language": "bnl"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "bnl",
+        "label": "Bnlang",
+        "languages": [
+          "bnl"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "The .bnl file to build and debug.",
+                "default": "${file}"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Arguments for the program.",
+                "default": []
+              },
+              "cwd": {
+                "type": "string",
+                "description": "The folder the program runs in (default: the file's folder)."
+              },
+              "release": {
+                "type": "boolean",
+                "description": "Build optimized (--release --debug).",
+                "default": false
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "bnl",
+            "request": "launch",
+            "name": "Debug Bnlang program",
+            "program": "${file}"
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "Bnlang: Debug a program",
+            "body": {
+              "type": "bnl",
+              "request": "launch",
+              "name": "Debug Bnlang program",
+              "program": "^\"\\${file}\""
+            }
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "bnl.runFile",
+        "title": "Run Bnlang File",
+        "category": "Bnlang",
+        "icon": "$(play)"
+      },
+      {
+        "command": "bnl.debugFile",
+        "title": "Debug Bnlang File",
+        "category": "Bnlang",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "bnl.runTests",
+        "title": "Run Tests in File",
+        "category": "Bnlang",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "bnl.translateToBangla",
+        "title": "Translate File to Bangla",
+        "category": "Bnlang"
+      },
+      {
+        "command": "bnl.translateToEnglish",
+        "title": "Translate File to English",
+        "category": "Bnlang"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "bnl.runFile",
+          "when": "resourceLangId == bnl",
+          "group": "navigation@0"
+        },
+        {
+          "command": "bnl.debugFile",
+          "when": "resourceLangId == bnl",
+          "group": "navigation@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "bnl.runFile",
+          "when": "resourceLangId == bnl",
+          "group": "bnl@0"
+        },
+        {
+          "command": "bnl.debugFile",
+          "when": "resourceLangId == bnl",
+          "group": "bnl@1"
+        },
+        {
+          "command": "bnl.translateToBangla",
+          "when": "resourceLangId == bnl",
+          "group": "bnl@2"
+        },
+        {
+          "command": "bnl.translateToEnglish",
+          "when": "resourceLangId == bnl",
+          "group": "bnl@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "bnl.runFile",
+          "when": "editorLangId == bnl"
+        },
+        {
+          "command": "bnl.debugFile",
+          "when": "editorLangId == bnl"
+        },
+        {
+          "command": "bnl.runTests",
+          "when": "editorLangId == bnl"
+        },
+        {
+          "command": "bnl.translateToBangla",
+          "when": "editorLangId == bnl"
+        },
+        {
+          "command": "bnl.translateToEnglish",
+          "when": "editorLangId == bnl"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.130",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.6.2"
+  }
+}

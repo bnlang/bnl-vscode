@@ -1,0 +1,413 @@
+{
+    "main": {
+        "prefix": [
+            "main"
+        ],
+        "body": [
+            "function main() {",
+            "\t$0",
+            "}"
+        ],
+        "description": "the program's start"
+    },
+    "main (Bangla)": {
+        "prefix": [
+            "মূল",
+            "mul"
+        ],
+        "body": [
+            "ফাংশন main() {",
+            "\t$0",
+            "}"
+        ],
+        "description": "প্রোগ্রামের শুরু"
+    },
+    "function": {
+        "prefix": [
+            "fn",
+            "function"
+        ],
+        "body": [
+            "function ${1:name}(${2}): ${3:i32} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "a function"
+    },
+    "function (Bangla)": {
+        "prefix": [
+            "ফাংশন",
+            "fangshon"
+        ],
+        "body": [
+            "ফাংশন ${1:নাম}(${2}): ${3:i32} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "একটি ফাংশন"
+    },
+    "public function": {
+        "prefix": [
+            "pfn"
+        ],
+        "body": [
+            "public function ${1:name}(${2}) {",
+            "\t$0",
+            "}"
+        ],
+        "description": "a public function"
+    },
+    "method": {
+        "prefix": [
+            "method"
+        ],
+        "body": [
+            "public function ${1:name}(self${2}) {",
+            "\t$0",
+            "}"
+        ],
+        "description": "a method (in a struct)"
+    },
+    "async function": {
+        "prefix": [
+            "async",
+            "afn"
+        ],
+        "body": [
+            "async function ${1:name}(${2}): ${3:string!} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "an async function"
+    },
+    "if": {
+        "prefix": [
+            "if"
+        ],
+        "body": [
+            "if ${1:condition} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "if"
+    },
+    "if else": {
+        "prefix": [
+            "ife"
+        ],
+        "body": [
+            "if ${1:condition} {",
+            "\t$2",
+            "} else {",
+            "\t$0",
+            "}"
+        ],
+        "description": "if / else"
+    },
+    "if (Bangla)": {
+        "prefix": [
+            "যদি",
+            "jodi"
+        ],
+        "body": [
+            "যদি ${1:শর্ত} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "যদি"
+    },
+    "if else (Bangla)": {
+        "prefix": [
+            "যদিনাহলে",
+            "jodinahole"
+        ],
+        "body": [
+            "যদি ${1:শর্ত} {",
+            "\t$2",
+            "} নাহলে {",
+            "\t$0",
+            "}"
+        ],
+        "description": "যদি / নাহলে"
+    },
+    "if let": {
+        "prefix": [
+            "iflet"
+        ],
+        "body": [
+            "if let ${1:x} = ${2:value} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "when an optional has a value"
+    },
+    "for": {
+        "prefix": [
+            "for"
+        ],
+        "body": [
+            "for ${1:x} in ${2:items} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "a loop over items"
+    },
+    "for range": {
+        "prefix": [
+            "forr"
+        ],
+        "body": [
+            "for ${1:i} in ${2:0}..${3:n} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "a loop over numbers"
+    },
+    "for (Bangla)": {
+        "prefix": [
+            "প্রতি",
+            "proti"
+        ],
+        "body": [
+            "প্রতি ${1:x} মধ্যে ${2:তালিকা} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "প্রতিটির জন্য"
+    },
+    "while": {
+        "prefix": [
+            "while"
+        ],
+        "body": [
+            "while ${1:condition} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "while"
+    },
+    "while (Bangla)": {
+        "prefix": [
+            "যতক্ষণ",
+            "jotokkhon"
+        ],
+        "body": [
+            "যতক্ষণ ${1:শর্ত} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "যতক্ষণ"
+    },
+    "match": {
+        "prefix": [
+            "match"
+        ],
+        "body": [
+            "match ${1:value} {",
+            "\t${2:pattern} => ${3}",
+            "\t_ => ${0}",
+            "}"
+        ],
+        "description": "match"
+    },
+    "struct": {
+        "prefix": [
+            "struct"
+        ],
+        "body": [
+            "struct ${1:Name} {",
+            "\t${2:field}: ${3:i32}",
+            "",
+            "\tpublic function new(${2}: ${3}): ${1} {",
+            "\t\treturn ${1} { ${2} }",
+            "\t}",
+            "}"
+        ],
+        "description": "a struct with new()"
+    },
+    "struct (Bangla)": {
+        "prefix": [
+            "গঠন",
+            "gothon"
+        ],
+        "body": [
+            "গঠন ${1:নাম} {",
+            "\t${2:মান}: ${3:i32}",
+            "}"
+        ],
+        "description": "একটি গঠন"
+    },
+    "enum": {
+        "prefix": [
+            "enum"
+        ],
+        "body": [
+            "enum ${1:Name} {",
+            "\t${2:First},",
+            "\t${3:Second},",
+            "}"
+        ],
+        "description": "an enum"
+    },
+    "implement": {
+        "prefix": [
+            "impl",
+            "implement"
+        ],
+        "body": [
+            "implement ${1:Display} for ${2:Type} {",
+            "\tfunction ${3:format}(self, out: &mut string) {",
+            "\t\t$0",
+            "\t}",
+            "}"
+        ],
+        "description": "implement an interface"
+    },
+    "interface": {
+        "prefix": [
+            "interface"
+        ],
+        "body": [
+            "interface ${1:Name} {",
+            "\tfunction ${2:name}(self): ${3:i32}",
+            "}"
+        ],
+        "description": "an interface"
+    },
+    "type alias": {
+        "prefix": [
+            "type"
+        ],
+        "body": [
+            "type ${1:Name} = ${0:i32}"
+        ],
+        "description": "another name for a type"
+    },
+    "alias": {
+        "prefix": [
+            "alias",
+            "@alias"
+        ],
+        "body": [
+            "@alias(\"${1:নাম}\")"
+        ],
+        "description": "another name (often Bangla)"
+    },
+    "test": {
+        "prefix": [
+            "test"
+        ],
+        "body": [
+            "@test",
+            "function ${1:name}() {",
+            "\tassert(${0:true})",
+            "}"
+        ],
+        "description": "a test (bnl test)"
+    },
+    "import": {
+        "prefix": [
+            "imp",
+            "import"
+        ],
+        "body": [
+            "import ${1:std.fs}"
+        ],
+        "description": "import a module"
+    },
+    "import items": {
+        "prefix": [
+            "impi"
+        ],
+        "body": [
+            "import ${1:core.json} { ${2:Value} }"
+        ],
+        "description": "import names from a module"
+    },
+    "or err": {
+        "prefix": [
+            "or"
+        ],
+        "body": [
+            "let ${1:x} = ${2:f()} or err {",
+            "\t${0:return}",
+            "}"
+        ],
+        "description": "handle an error"
+    },
+    "return error": {
+        "prefix": [
+            "error"
+        ],
+        "body": [
+            "return error(\"${1:message}\")"
+        ],
+        "description": "fail with an error"
+    },
+    "fallible function": {
+        "prefix": [
+            "fnerr"
+        ],
+        "body": [
+            "function ${1:name}(${2}): ${3:string}! {",
+            "\t$0",
+            "}"
+        ],
+        "description": "a function that can fail"
+    },
+    "println": {
+        "prefix": [
+            "pl",
+            "println"
+        ],
+        "body": [
+            "println(\"${1}\")"
+        ],
+        "description": "print a line"
+    },
+    "println (Bangla)": {
+        "prefix": [
+            "লাইনলিখুন",
+            "linelikhun"
+        ],
+        "body": [
+            "লাইনলিখুন(\"${1}\")"
+        ],
+        "description": "একটি লাইন লিখুন"
+    },
+    "list": {
+        "prefix": [
+            "list"
+        ],
+        "body": [
+            "var ${1:items}: List[${2:i32}] = List.new()"
+        ],
+        "description": "a new list"
+    },
+    "map": {
+        "prefix": [
+            "map"
+        ],
+        "body": [
+            "var ${1:table}: Map[${2:string}, ${3:i32}] = Map.new()"
+        ],
+        "description": "a new map"
+    },
+    "async main": {
+        "prefix": [
+            "amain"
+        ],
+        "body": [
+            "import std.task",
+            "",
+            "async function run(): ! {",
+            "\t$0",
+            "}",
+            "",
+            "function main() {",
+            "\ttask.block(run()) or err { eprintln(\"error: {err}\") }",
+            "}"
+        ],
+        "description": "a program that uses async"
+    }
+}
